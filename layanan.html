@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrianHealty - Layanan Poli</title>  <!-- Judul halaman -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<!-- Body dengan background abu muda dan font Poppins -->
+<body class="bg-slate-50 font-['Poppins']">
+    <!-- Navbar (menu atas) -->
+    <nav class="bg-white shadow-sm p-4 sticky top-0 z-50">
+         <!-- Container navbar -->
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <!-- Logo / Nama Website -->
+            <div class="text-2xl font-bold text-blue-600"><i class="fas fa-hand-holding-medical"></i> BrianHealty</div>
+            <!-- Tombol keluar (kembali ke halaman login) -->
+            <a href="index.html" class="text-red-500 font-semibold hover:bg-red-50 px-3 py-1 rounded-lg transition">Keluar</a>
+        </div>
+    </nav>
+
+    <!-- Konten utama -->
+    <main class="max-w-6xl mx-auto p-6">
+         <!-- Header halaman -->
+        <header class="text-center my-12">  <!-- Judul -->
+            <h2 class="text-4xl font-bold text-slate-800 mb-2">Layanan Spesialis</h2>  <!-- Layanan Spesialis -->
+            <p class="text-slate-500">Pilih poliklinik tujuan Anda untuk pendaftaran antrean.</p> <!-- Deskripsi -->
+        </header>
+
+        <!-- Grid untuk menampilkan kartu poli -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8"> <!-- Card Poli Umum -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all">   <!-- Icon -->
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Poli Umum</h3>
+                <p class="text-slate-500 text-sm mb-6">Layanan kesehatan dasar dan konsultasi dokter umum.</p>
+                <a href="pendaftaran.html" class="block w-full text-center py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition shadow-md">Daftar Sekarang</a>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:bg-green-600 group-hover:text-white transition-all">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Poli Gigi</h3>
+                <p class="text-slate-500 text-sm mb-6">Perawatan kesehatan gigi, gusi, dan estetika mulut.</p>
+                <a href="pendaftaran.html" class="block w-full text-center py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-green-700 transition shadow-md">Daftar Sekarang</a>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Poli Anak</h3>
+                <p class="text-slate-500 text-sm mb-6">Konsultasi tumbuh kembang anak dan spesialis pediatrik.</p>
+                <a href="pendaftaran.html" class="block w-full text-center py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition shadow-md">Daftar Sekarang</a>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                <div class="w-14 h-14 bg-gray-100 text-gray-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:bg-gray-600 group-hover:text-white transition-all">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Poli Mata</h3>
+                <p class="text-slate-500 text-sm mb-6">Konsultasi dan Pemeriksaan Penglihatan anda .</p>
+                <a href="pendaftaran.html" class="block w-full text-center py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition shadow-md">Daftar Sekarang</a>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                <div class="w-14 h-14 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:bg-red-600 group-hover:text-white transition-all">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Poli Jantung</h3>
+                <p class="text-slate-500 text-sm mb-6">Konsultasi , Pemerisaan dan Terapi kardiovaskular/jantung anda.</p>
+                <a href="pendaftaran.html" class="block w-full text-center py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-red-700 transition shadow-md">Daftar Sekarang</a>
+            </div>
+
+            <div class="bg-cyan p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                <div class="w-14 h-14 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:bg-cyan-600 group-hover:text-white transition-all">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Poli saraf</h3>
+                <p class="text-slate-500 text-sm mb-6">Konsultasi dan Pemeriksaan Diagnosis sistem saraf dan otak anda.</p>
+                <a href="pendaftaran.html" class="block w-full text-center py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-cyan-700 transition shadow-md">Daftar Sekarang</a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

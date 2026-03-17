@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrianHealty - Form Antrean</title>  <!-- Judul halaman -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<!-- Body dengan background abu dan padding -->
+<body class="bg-slate-100 font-['Poppins'] p-6">
+
+    <!-- Container utama dengan lebar maksimum -->
+    <div class="max-w-2xl mx-auto">
+        <!-- Tombol kembali ke halaman layanan -->
+        <a href="layanan.html" class="inline-flex items-center gap-2 text-blue-600 font-bold mb-6 hover:text-blue-800 transition">
+            <i class="fas fa-arrow-left"></i> Kembali ke Layanan
+        </a>
+         <!-- styling card form -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+             <!-- Header form -->
+            <div class="bg-blue-600 p-8 text-white text-center">
+                <h2 class="text-2xl font-bold">Pendaftaran Antrean Online</h2>
+                <p class="opacity-80 text-sm">Lengkapi data untuk mendapatkan nomor antrean</p>
+            </div>
+
+            <!-- Form input data pasien -->
+            <form id="antreanForm" class="p-8 space-y-6">
+                 <!-- Input nama pasien -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Nama Lengkap Pasien</label>
+                    <input type="text" id="nama" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Contoh: Ahmad Subardjo">
+                </div>
+
+                 <!-- Grid poli dan tanggal -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dropdown pilih poli -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Pilih Poliklinik</label>
+                        <select id="poli" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                            <option value="">-- Pilih Poli --</option>
+                            <option value="Poli Umum">Poli Umum</option>
+                            <option value="Poli Gigi">Poli Gigi</option>
+                            <option value="Poli Anak">Poli Anak</option>
+                            <option value="Poli Mata">Poli Mata</option>
+                            <option value="Poli Jantung">Poli Jantung</option>
+                            <option value="Poli Saraf">Poli Saraf</option>
+                        </select>
+                    </div>
+                      <!-- Input tanggal kunjungan -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Tanggal Kunjungan</label>
+                        <input type="date" id="tanggal" required class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+                 <!-- Tombol submit -->
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transition active:scale-95">
+                    Konfirmasi & Ambil Nomor
+                </button>
+            </form>
+        </div>
+    </div>
+
+     <!-- popup hasil antrean -->
+    <div id="modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-[100] backdrop-blur-sm">
+         <!-- Box isi popup-->
+        <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden transform transition-all shadow-2xl">
+            <!-- Header popup-->
+            <div class="bg-green-500 p-6 text-white text-center">
+                <i class="fas fa-check-circle text-6xl mb-3 animate-bounce"></i>
+                <h3 class="text-xl font-bold">Berhasil Terdaftar!</h3>
+            </div>
+             <!-- Isi popup -->
+            <div class="p-8 text-center">
+                <p class="text-slate-400 text-sm mb-1 font-semibold uppercase tracking-wider">Nomor Antrean Anda</p> <!-- Label nomor antrean -->
+                <div class="text-6xl font-black text-slate-800 my-4" id="resNomor">A-00</div>   <!-- Nomor antrean -->
+                <div class="text-left space-y-2 text-sm border-t border-dashed pt-4 mt-4">  <!-- Detail data pasien -->
+                    <p class="flex justify-between"><strong>Pasien:</strong> <span id="resNama" class="text-blue-600 font-bold"></span></p>
+                    <p class="flex justify-between"><strong>Poli:</strong> <span id="resPoli"></span></p>
+                    <p class="flex justify-between"><strong>Tanggal:</strong> <span id="resTanggal"></span></p>
+                </div>
+                <!-- Tombol selesai -->
+                <button onclick="window.location.href='layanan.html'" class="w-full mt-8 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-black transition">
+                    Selesai & Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script>
+        // Menangkap event saat form disubmit
+        document.getElementById('antreanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Mengambil data input
+            const nama = document.getElementById('nama').value;
+            const poli = document.getElementById('poli').value;
+            const tgl = document.getElementById('tanggal').value;
+            const randomNo = 'B-' + Math.floor(Math.random() * 99 + 1);
+
+            // Memasukkan data ke modal
+            document.getElementById('resNama').innerText = nama;
+            document.getElementById('resPoli').innerText = poli;
+            document.getElementById('resTanggal').innerText = tgl;
+            document.getElementById('resNomor').innerText = randomNo;
+
+            // Menampilkan modal
+            const modal = document.getElementById('modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+    </script>
+</body>
+</html>

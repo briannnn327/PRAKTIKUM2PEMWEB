@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">   <!-- Mengatur encoding karakter agar mendukung berbagai simbol -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- Membuat tampilan responsif di berbagai ukuran layar -->
+    <title>BrianHealty - Login</title>   <!-- Judul halaman-->
+    <script src="https://cdn.tailwindcss.com"></script>   <!--Mengimpor Tailwind CSS untuk styling-->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">  <!-- Mengimpor font Poppins dari Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  <!-- Mengimpor ikon dari Font Awesome -->
+</head>
+
+<!-- Body dengan background gradasi, tinggi full layar, dan layout flex (center) -->
+<body class="bg-gradient-to-br from-blue-600 to-cyan-500 min-h-screen flex items-center justify-center p-4 font-['Poppins']">
+
+    <!-- Container utama form login -->
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+        <div class="text-center mb-8">
+             <!-- Judul aplikasi dengan ikon -->
+            <h1 class="text-3xl font-extrabold text-blue-600">
+              <i class="fas fa-hand-holding-medical"></i> BrianHealty</h1>
+            <!-- Deskripsi singkat -->
+            <p class="text-slate-500 mt-2">Selamat Datang di Sistem Antrean Online Masuk untuk akses antrean secara online</p>
+        </div>
+
+        <!-- Form login, ketika submit akan menuju ke halaman layanan.html -->
+        <form action="layanan.html" class="space-y-4">
+            <!-- Input untuk Email / Username -->
+            <div>
+                <label class="block text-sm font-semibold mb-1 text-slate-700">Email / Username</label>
+                <input type="text" required class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="masukkan email anda">
+            </div>
+
+            <!-- Input untuk Password -->
+            <div>
+                <label class="block text-sm font-semibold mb-1 text-slate-700">Password</label> 
+                <!-- Input password agar teks tersembunyi -->
+                <input type="password" required class="w-full px-4 py-3 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="masukkan password anda">
+            </div>
+
+            <!-- Tombol submit untuk login -->
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-all shadow-lg active:scale-95">
+                Masuk Sekarang
+            </button>
+        </form>
+
+          <!-- Footer kecil di bawah form -->
+        <div class="mt-6 text-center text-xs text-slate-400">
+            &copy; 2026 BrianHealty System
+        </div>
+    </div>
+
+</body>
+</html>
